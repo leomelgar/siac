@@ -7,7 +7,8 @@ body {
   color: #17243b;
 }
 
-.home-body .navbar {
+.navbar {
+  z-index: 1030;
   background: #122541 !important;
   box-shadow: 0 4px 18px rgba(13, 30, 55, 0.16);
 }
@@ -276,9 +277,6 @@ body {
   background: #090909 !important;
 }
 
-.navbar {
-  z-index: 1030;
-}
 .navbar .dropdown-menu {
   z-index: 1050;
 }
