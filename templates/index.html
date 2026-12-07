@@ -1,183 +1,165 @@
 {% extends 'layout.html' %}
 
-{% block title %}
-  SIAC | Inicio 
-{% endblock %}
+{% block title %}SIAC | Inicio{% endblock %}
+{% block body_class %}home-body{% endblock %}
 
 {% block body %}
+{% set institucion = colegio|first %}
 
-<div class="container-fluid py-4">
+<div class="home-page py-4 py-lg-5">
+  {% include 'partials/_message.html' %}
 
-  {# Mensajes flash #}
-  <div class="row mb-4">
-    <div class="col-12">
-      {% include 'partials/_message.html' %}
-    </div>
-  </div>
-
-  {# ========== Información del Colegio ========== #}
-  {% for colegio in colegio %}
-  <div class="row mb-4">
-    <div class="col-12">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-primary text-white">
-          <h4 class="mb-0">{{ colegio.nombre_colegio }}</h4>
-        </div>
-        <div class="card-body">
-          <p class="card-text text-muted">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Iure expedita provident 
-            nihil velit tenetur nisi vel ullam eaque est magni eveniet, eligendi atque libero
-             illum? Cum rerum quia pariatur deleniti.
-          </p>
-          <div class="d-flex flex-wrap gap-3 mt-3">
-            <div>
-              <span class="badge bg-primary me-1">Email</span>
-              <span>{{ colegio.email }}</span>
-            </div>
-            <div>
-              <span class="badge bg-primary me-1">Teléfono</span>
-              <span>{{ colegio.telefono }}</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-footer text-muted small">
-          Direccion: 
-        </div>
+  <section class="home-hero mb-4 mb-lg-5">
+    <div class="home-hero-content">
+      <span class="home-eyebrow">
+        <i class="bi bi-grid-1x2-fill me-2" aria-hidden="true"></i>
+        Panel de gestión
+      </span>
+      <h1>Todo lo que necesitás para gestionar tu institución.</h1>
+      <p>
+        Accedé rápidamente a la información académica y administrativa de tu
+        comunidad educativa.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="{{ url_for('alumnos.home') }}" class="btn btn-light home-primary-action">
+          <i class="bi bi-people-fill me-2" aria-hidden="true"></i>
+          Ir a alumnos
+        </a>
+        <a href="{{ url_for('curso.listar') }}" class="btn btn-outline-light home-secondary-action">
+          Explorar cursos
+          <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
-  </div>
-  {% else %}
-  <div class="alert alert-warning">No hay colegios cargados.</div>
-  {% endfor %}
 
-  {# ========== Gestión Alumnos / Docentes ========== #}
-  <div class="row mb-4">
-    <div class="col-12">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-light">
-          <h5 class="mb-0">Gestión de Alumnos y Docentes</h5>
-        </div>
-        <div class="card-body">
-          <div class="row g-4">
-
-            {# Alumnos #}
-            <div class="col-md-4">
-              <div class="card h-100 shadow-sm border">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">Alumnos</h5>
-                  <p class="card-text text-muted flex-grow-1">
-                    Administrá la información de los alumnos del colegio.
-                  </p>
-                  <a href="{{ url_for('alumnos.home') }}" class="btn btn-outline-primary mt-auto">
-                    <i class="bi bi-person-vcard me-1"></i> Ir a Alumnos
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {# Docentes #}
-            <div class="col-md-4">
-              <div class="card h-100 shadow-sm border">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">Docentes</h5>
-                  <p class="card-text text-muted flex-grow-1">
-                    Consultá y administrá el personal docente del establecimiento.
-                  </p>
-                  <a href="{{ url_for('docentes.home') }}" class="btn btn-outline-primary mt-auto">
-                    <i class="bi bi-person-video3 me-1"></i> Ir a Docentes
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {# Espacio reservado / futuro #}
-            <div class="col-md-4">
-              <div class="card h-100 shadow-sm border bg-light">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title text-muted">Próximamente</h5>
-                  <p class="card-text text-muted flex-grow-1">
-                    Aquí podrás agregar más módulos (horarios, asistencia, etc.).
-                  </p>
-                  <button class="btn btn-outline-secondary mt-auto" disabled>
-                    Disponible pronto
-                  </button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
+    <div class="home-hero-mark" aria-hidden="true">
+      <div class="home-mark-orbit home-mark-orbit-one"></div>
+      <div class="home-mark-orbit home-mark-orbit-two"></div>
+      <div class="home-mark-icon">
+        <i class="bi bi-mortarboard-fill"></i>
       </div>
     </div>
-  </div>
+  </section>
 
-  {# ========== Gestión Académica ========== #}
-  <div class="row">
-    <div class="col-12">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-light">
-          <h5 class="mb-0">Gestión Académica</h5>
-        </div>
-        <div class="card-body">
-          <div class="row g-4">
+  <section aria-labelledby="modules-title" class="mb-4 mb-lg-5">
+    <div class="home-section-heading">
+      <div>
+        <span class="home-section-kicker">Accesos directos</span>
+        <h2 id="modules-title">Módulos del sistema</h2>
+      </div>
+      <span class="home-section-note">Elegí un área para comenzar</span>
+    </div>
 
-            {# Cargar notas #}
-            <div class="col-md-4">
-              <div class="card h-100 shadow-sm border">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">Notas trimestrales</h5>
-                  <p class="card-text text-muted flex-grow-1">
-                    Elegí una clase (asignatura + curso) para cargar las notas del trimestre.
-                  </p>
-                  <a href="{{ url_for('calificaciones.listar_clases', ciclo_lectivo=ciclo_lectivo) }}"
-                     class="btn btn-outline-primary mt-auto">
-                    <i class="bi bi-book me-1"></i> Ver clases
-                  </a>
-                </div>
-              </div>
-            </div>
+    <div class="row g-3 g-xl-4">
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('alumnos.home') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-blue"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Alumnos</span>
+            <span class="home-module-description">Consultá y administrá los legajos de alumnos.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
 
-            {# Mesas #}
-            <div class="col-md-4">
-              <div class="card h-100 shadow-sm border">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">Mesas de diciembre y febrero</h5>
-                  <p class="card-text text-muted flex-grow-1">
-                    Alumnos con materias pendientes y carga de notas de mesa.
-                  </p>
-                  <a href="{{ url_for('calificaciones.mesas', ciclo_lectivo=ciclo_lectivo) }}"
-                     class="btn btn-outline-primary mt-auto">
-                    <i class="bi bi-table me-1"></i> Ver mesas
-                  </a>
-                </div>
-              </div>
-            </div>
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('docentes.home') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-violet"><i class="bi bi-person-workspace" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Docentes</span>
+            <span class="home-module-description">Gestioná los datos del equipo docente.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
 
-            {# Boletín #}
-            <div class="col-md-4">
-              <div class="card h-100 shadow-sm border">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title">Boletín de alumno</h5>
-                  <p class="card-text text-muted">
-                    Buscá un alumno por DNI o apellido.
-                  </p>
-                  <form class="d-flex gap-2 mt-auto" method="get" action="#">
-                    <input type="text" class="form-control" name="q" placeholder="DNI o apellido" required disabled>
-                    <button class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1" type="submit">
-                      <i class="bi bi-search"></i>
-                      <span>Buscar</span>
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('curso.listar') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-teal"><i class="bi bi-collection-fill" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Cursos</span>
+            <span class="home-module-description">Organizá divisiones, períodos y matrículas.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
 
-          </div>
-        </div>
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('matricula.listar') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-amber"><i class="bi bi-card-checklist" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Matrículas</span>
+            <span class="home-module-description">Revisá inscripciones y períodos lectivos.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('asistencia.panel_diario') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-rose"><i class="bi bi-calendar2-check-fill" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Asistencias</span>
+            <span class="home-module-description">Registrá y consultá la asistencia diaria.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('calificaciones.index') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-indigo"><i class="bi bi-journal-check" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Calificaciones</span>
+            <span class="home-module-description">Accedé a notas, boletines y mesas de examen.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-xl-4">
+        <a href="{{ url_for('clases.listar') }}" class="home-module-card">
+          <span class="home-module-icon home-icon-sky"><i class="bi bi-easel2-fill" aria-hidden="true"></i></span>
+          <span class="home-module-copy">
+            <span class="home-module-title">Clases</span>
+            <span class="home-module-description">Administrá materias, horarios y aulas.</span>
+          </span>
+          <i class="bi bi-arrow-up-right home-module-arrow" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
-  </div>
+  </section>
 
+  <section aria-labelledby="institution-title" class="home-institution-card">
+    <div class="home-institution-icon">
+      <i class="bi bi-building" aria-hidden="true"></i>
+    </div>
+    {% if institucion %}
+      <div class="home-institution-main">
+        <span class="home-section-kicker">Tu institución</span>
+        <h2 id="institution-title">{{ institucion.nombre_colegio }}</h2>
+      </div>
+      <div class="home-institution-details">
+        {% if institucion.direccion %}
+          <span><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>{{ institucion.direccion }}</span>
+        {% endif %}
+        {% if institucion.telefono %}
+          <span><i class="bi bi-telephone me-2" aria-hidden="true"></i>{{ institucion.telefono }}</span>
+        {% endif %}
+        {% if institucion.email %}
+          <span><i class="bi bi-envelope me-2" aria-hidden="true"></i>{{ institucion.email }}</span>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="home-institution-main">
+        <span class="home-section-kicker">Configuración</span>
+        <h2 id="institution-title">Todavía no hay una institución cargada</h2>
+        <p class="mb-0">Completá los datos del colegio para personalizar el sistema.</p>
+      </div>
+      <a href="{{ url_for('colegios.home') }}" class="btn btn-outline-primary ms-lg-auto">
+        Configurar institución
+      </a>
+    {% endif %}
+  </section>
 </div>
-
 {% endblock %}

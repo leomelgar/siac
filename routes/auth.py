@@ -15,7 +15,7 @@ auth = Blueprint('auth', __name__, url_prefix='/auth')
 @auth.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('colegio.index', colegio=Colegio.query.first() if Colegio.query.first() else None))
+        return redirect(url_for('colegio.index'))
 
     if request.method == 'GET':
         return render_template('auth/login.html')
@@ -39,7 +39,7 @@ def login():
 
     login_user(usuario, remember=bool(request.form.get('remember')))
     flash(f'Bienvenido, {usuario.username}', 'success')
-    return redirect(url_for('colegio.index', colegio=Colegio.query.first() if Colegio.query.first() else None))
+    return redirect(url_for('colegio.index'))
 
 
 @auth.route('/logout')
@@ -55,6 +55,7 @@ def logout():
 # ======================================================
 
 @auth.route('/registrar', methods=['GET', 'POST'])
+@login_required
 def registrar():
     if request.method == 'GET':
         id_persona = request.args.get('id_persona')

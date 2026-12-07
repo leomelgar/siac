@@ -193,7 +193,7 @@ def planilla_trimestre(id_clase, num_trimestre):
     if instancia is None:
         abort(404)
 
-    alumnos = obtener_alumnos_de_clase(clase.curso)
+    alumnos = obtener_alumnos_de_clase(clase)
 
     if request.method == "POST":
         for alumno in alumnos:
@@ -382,6 +382,7 @@ def planilla_mesa(id_clase, instancia):
 
 
 @calificaciones_bp.route("/clase/<int:id_clase>/cerrar-mesas", methods=["POST"])
+@permiso_requerido('CERRAR_NOTAS')
 def cerrar_mesas(id_clase):
     """Congela en DetalleBoletin el resultado final (mesas + estado_materia)."""
     clase = _get_clase_o_404(id_clase)

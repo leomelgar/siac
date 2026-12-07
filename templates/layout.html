@@ -16,7 +16,7 @@
 
     {% block extra_css %}{% endblock %}
   </head>
-  <body style="padding-top: 70px;">
+  <body class="{% block body_class %}{% endblock %}" style="padding-top: 70px;">
 
     {# Navbar fuera del container: es fixed-top #}
     {% include 'partials/_navbar.html' %}

@@ -233,12 +233,23 @@ def editar(id_clase):
                 cursos=cursos, dias_semana=DIAS_SEMANA, clase=clase, form=request.form,
             )
 
+        vinculacion_cambio = (
+            clase.id_curso != id_curso
+            or clase.ciclo_lectivo != ciclo_lectivo
+        )
+
         clase.id_asignatura = id_asignatura
         clase.id_docente = id_docente
         clase.id_aula = id_aula
         clase.id_turno = id_turno
         clase.ciclo_lectivo = ciclo_lectivo
         clase.id_curso = id_curso
+
+        if vinculacion_cambio:
+            clase.matriculas = []
+            db.session.flush()
+            vincular_clase_a_matriculas_del_curso(clase)
+
         db.session.commit()
 
         flash('Clase actualizada correctamente.', 'success')

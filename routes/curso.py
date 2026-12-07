@@ -8,6 +8,7 @@ from sqlalchemy.orm import joinedload
 
 from utils.db import db
 from models.colege import Curso, Colegio, Matricula, Clase, Alumno
+from utils.utils_matriculacion import vincular_matricula_a_clases_del_curso
 
 curso_bp = Blueprint('curso', __name__, url_prefix='/cursos')
 
@@ -215,6 +216,14 @@ def matricular_masivo(id_curso):
         )
         .update({Matricula.id_curso: curso.id_curso}, synchronize_session=False)
     )
+    matriculas_actualizadas = Matricula.query.filter(
+        Matricula.id_matricula.in_(ids),
+        Matricula.id_colegio == curso.id_colegio,
+        Matricula.periodo_lectivo == curso.periodo_lectivo
+    ).all()
+    for matricula in matriculas_actualizadas:
+        matricula.id_curso = curso.id_curso
+        vincular_matricula_a_clases_del_curso(matricula)
     db.session.commit()
 
     flash(f'{actualizadas} alumno(s) asignado(s) al curso.', 'success')
@@ -229,6 +238,7 @@ def matricular_masivo(id_curso):
 def desmatricular(id_curso, id_matricula):
     matricula = Matricula.query.get_or_404(id_matricula)
     if matricula.id_curso == id_curso:
+        matricula.clases_inscriptas = []
         matricula.id_curso = None
         db.session.commit()
         flash('Alumno desvinculado del curso.', 'success')

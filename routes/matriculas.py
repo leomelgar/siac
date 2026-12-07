@@ -140,6 +140,17 @@ def nueva_matricula():
                                        alumno_preseleccionado=alumno_preseleccionado,
                                        fecha_hoy=date.today().isoformat())
 
+            curso_seleccionado = Curso.query.get(id_curso)
+            if not curso_seleccionado or curso_seleccionado.periodo_lectivo != periodo_lectivo:
+                flash('El curso seleccionado no corresponde al período lectivo indicado.', 'danger')
+                return render_template('matricula/form.html',
+                                       colegio=colegio,
+                                       tipos_ingreso=TIPOS_INGRESO,
+                                       cursos=cursos,
+                                       matricula=None,
+                                       alumno_preseleccionado=alumno_preseleccionado,
+                                       fecha_hoy=date.today().isoformat())
+
             if _existe_matricula(id_alumno, periodo_lectivo):
                 flash('El alumno ya tiene una matrícula registrada para ese período lectivo.', 'warning')
                 return render_template('matricula/form.html',
@@ -234,6 +245,15 @@ def editar_matricula(id_matricula):
                                        cursos=cursos,
                                        matricula=matricula)
 
+            curso_seleccionado = Curso.query.get(id_curso)
+            if not curso_seleccionado or curso_seleccionado.periodo_lectivo != periodo_lectivo:
+                flash('El curso seleccionado no corresponde al período lectivo indicado.', 'danger')
+                return render_template('matricula/form.html',
+                                       alumnos=alumnos, colegio=colegio,
+                                       tipos_ingreso=TIPOS_INGRESO,
+                                       cursos=cursos,
+                                       matricula=matricula)
+
             if _existe_matricula(id_alumno, periodo_lectivo, excluir_id=id_matricula):
                 flash('El alumno ya tiene otra matrícula registrada para ese período lectivo.', 'warning')
                 return render_template('matricula/form.html',
@@ -242,7 +262,10 @@ def editar_matricula(id_matricula):
                                        cursos=cursos,
                                        matricula=matricula)
 
-            curso_cambio = matricula.id_curso != id_curso
+            vinculacion_cambio = (
+                matricula.id_curso != id_curso
+                or matricula.periodo_lectivo != periodo_lectivo
+            )
 
             matricula.id_alumno = id_alumno
             matricula.id_colegio = colegio.id_colegio   # siempre el único colegio
@@ -253,10 +276,8 @@ def editar_matricula(id_matricula):
             matricula.estado_matricula = estado_matricula
             matricula.id_curso = id_curso
 
-            if curso_cambio:
-                # Si cambió de curso, hay que sacarlo de las Clases del
-                # curso viejo antes de vincularlo a las del curso nuevo;
-                # si no, queda "matriculado" en materias que ya no cursa.
+            if vinculacion_cambio:
+                # Recalcular las clases inscritas si cambió el curso o el período.
                 matricula.clases_inscriptas = []
                 db.session.flush()
                 vincular_matricula_a_clases_del_curso(matricula)

@@ -69,6 +69,7 @@ def tomar_asistencia(id_clase):
             .join(Matricula, Matricula.id_alumno == Alumno.id)
             .join(Matricula.clases_inscriptas)
             .filter(Clase.id_clase == id_clase)
+            .filter(Matricula.estado_matricula == 'Activo')
             .order_by(Alumno.apellido, Alumno.nombre)
             .all()
         )

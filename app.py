@@ -1,6 +1,7 @@
 from flask import Flask, Response
 from flask_login import LoginManager
-from flask_migrate import Migrate          # ← NUEVO
+from flask_migrate import Migrate
+import re
 from routes.dashboard import colegio
 from routes.colegios import colegios
 from routes.docentes import docentes
@@ -13,22 +14,20 @@ from routes.clases import clases_bp
 from routes.asistencias import asistencia_bp
 from routes.curso import curso_bp
 from routes.calificaciones import calificaciones_bp
-from config import DATABASE_CONNECTION_URI
+from config import DATABASE_CONNECTION_URI, SECRET_KEY
 from utils.db import db
 
 # Importante: importar TODOS los modelos para que Flask-Migrate los detecte
-from models.colege import *                # ← Cambiá esto
-
-import re                                  # ← Faltaba este import
+from models.colege import *
 
 login_manager = LoginManager()
-migrate = Migrate()                        # ← NUEVO
+migrate = Migrate()
 
 def create_app():
     app = Flask(__name__)
 
     # settings
-    app.config["SECRET_KEY"] = 'sisPruebaV1'
+    app.config["SECRET_KEY"] = SECRET_KEY
     app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_CONNECTION_URI
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
